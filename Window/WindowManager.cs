@@ -63,7 +63,7 @@ public class WindowManager : IDisposable {
         
         pluginInterface.Inject(window);
 
-        window.TitleBarButtons.Add(new Dalamud.Interface.Windowing.Window.TitleBarButton {
+        window.TitleBarButtons.Add(new TitleBarButton {
             Icon = FontAwesomeIcon.Question,
             ShowTooltip = () => ImGui.SetTooltip($"Window by {pluginInterface.InternalName}{(window.AdditionalInfoTooltip is not null ? "\n\n" : "")}{window.AdditionalInfoTooltip}"),
             IconOffset = new Vector2(3.0f, 1.0f),

@@ -8,6 +8,7 @@ using Dalamud.Bindings.ImGui;
 using Dalamud.Interface;
 using Dalamud.Interface.Utility;
 using Dalamud.Interface.Utility.Raii;
+using Dalamud.Interface.Windowing;
 
 namespace KamiLib.Window;
 
@@ -114,8 +115,7 @@ public abstract class SelectionWindowBase<T> : Window where T : notnull {
                 var position = ImGui.GetContentRegionAvail() / 2.0f;
                 const string text = "No Results";
                 var textSize = ImGui.CalcTextSize(text);
-                
-                using var textColor = new ImRaii.Color().Push(ImGuiCol.Text, KnownColor.Orange.Vector());
+                using var color = ImRaii.PushColor(ImGuiCol.Text, KnownColor.Orange.Vector());
                 ImGui.SetCursorPos(position - textSize / 2.0f);
                 ImGui.TextUnformatted(text);
             }
